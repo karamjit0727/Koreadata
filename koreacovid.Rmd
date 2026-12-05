@@ -1,7 +1,7 @@
 ---
 title: "Initial Korean covid 19"
-author: "your name here"
-date: "todays date"
+author: "Karamjit Singh"
+date: "12/4/26"
 output:
   html_document: default
   pdf_document: default
@@ -27,14 +27,49 @@ Variables of interest: sex, result
 Research Question: - Is dying independent of sex?
 
 # Introduction
+Using kData, can we determine if men and women are equally likely to die of Covid19 from data collected in South Korea through May 2019?
+
+$H_A$ men and women are equally likely to die of Covid19 from data collected in South Korea through May 2019, there is a relationship between gender and death.
+
+$H_0$ men and women are not equally likely to die of Covid19 from data collected in South Korea through May 2019, there is no relationship between gender and death.
+
+# Methods
+
+Sex is categorical. Result is categorical.
 
 # Data Results
 
+
 ## Graphical results    
+
+```{r}
+barchartGC(~result + sex,data=kData)
+barchartGC(~result + sex,data=kData, type="percent")
+
+```
+
+The graph suggests that males are more likely to die than females.
 
 ## Numerical results
 
+```{r}
+table1 <- xtabs(~result + sex, data=kData)
+rowPerc(table1)
+colPerc(table1)
+```
+The results show that of the people that are dead, 64% are male and 36% are female, indicating that men are almost twice as likely to die from Covid than females.
 ## Inferential results 
 
+```{r}
+chisq.test(table1)
+chisqtestGC(table1)
+fisher.test(table1)
+```
+The p value is 0.001, which is less than 0.05, so we reject the null hypothesis. We conclude that there is a connection between sex and death according to our May of 2019 Covid19 data collected in South Korea.
+
 # Conclusions
+
+To answer our question, can we determine if men and women are equally likely to die of Covid19 from data collected in South Korea through May 2019?
+
+We reject the null hypothesis and conclude that there is a relatioship between sex and death from Covid19. The graphical summary shows that men are more likely to die than women. Our odds ratio reveal that they die at a rate of 2.3 times more than women from Covid19.
 
